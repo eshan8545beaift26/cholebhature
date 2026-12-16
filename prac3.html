@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Enterprise Solutions Hub | Contact & Product Catalog</title>
+    <meta name="description" content="Get in touch with our support team or explore our high-performance SaaS licensing plans and hardware products in our structured directory.">
+    <meta name="keywords" content="Enterprise Solutions, Contact Form, SaaS Licensing, Product Catalog, Tech Hardware">
+    <meta name="author" content="Gemini Enterprise">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Enterprise Solutions Hub | Contact & Product Catalog">
+    <meta property="og:description" content="Explore top-tier technical services and easily contact our engineering support desk.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cdn-icons-png.flaticon.com/512/1006/1006771.png">
+    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/1006/1006771.png">
+
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-hover: #004fb2;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --border: #cbd5e1;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        section h2 {
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 12px;
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.6rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: var(--light);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+            background-color: #ffffff;
+        }
+
+        .choice-list {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 5px;
+        }
+
+        .choice-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .choice-item input {
+            margin-right: 8px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button[type="submit"] {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button[type="submit"]:active {
+            transform: scale(0.99);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; 
+            background-color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 14px 16px;
+            text-align: left;
+            border: 1px solid #0055b3;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        td {
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            color: #334155;
+        }
+
+        .align-center {
+            text-align: center;
+        }
+
+        .align-right {
+            text-align: right;
+            font-family: 'Courier New', monospace; 
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .badge-instock { background-color: #dcfce7; color: #166534; }
+        .badge-lowstock { background-color: #fef9c3; color: #854d0e; }
+        .badge-backorder { background-color: #fee2e2; color: #991b1b; }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Solutions & Logistics Portal</h1>
+            <p>Deploy secure forms and review high-integrity data sheets.</p>
+        </header>
+
+        <main>
+            <section id="catalog">
+                <h2>📦 Enterprise Product Directory</h2>
+                <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 20px;">
+                    Below is our dynamic server licensing and network appliance catalog, aligned and formatted with strict structural cell margins.
+                </p>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">Product ID</th>
+                                <th style="width: 45%;">Description / License Class</th>
+                                <th style="width: 25%;" class="align-center">Availability Status</th>
+                                <th style="width: 20%;" class="align-right">Unit Price (USD)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#EP-901</td>
+                                <td>Cloud Scale Storage Node License (Tier 3 Support)</td>
+                                <td class="align-center"><span class="badge badge-instock">In Stock</span></td>
+                                <td class="align-right">$1,249.00</td>
+                            </tr>
+                            <tr>
+                                <td>#EP-744</td>
+                                <td>Hardware-Accelerated VPN Appliance (10Gbps SFP+ Ports)</td>
+                                <td class="align-center"><span class="badge badge-lowstock">Low Stock</span></td>
+                                <td class="align-right">$3,499.50</td>
+                            </tr>
+                            <tr>
+                                <td>#EP-310</td>
+                                <td>Distributed Microservice API Router (Annual Subscription)</td>
+                                <td class="align-center"><span class="badge badge-backorder">Backordered</span></td>
+                                <td class="align-right">$590.00</td>
+                            </tr>
+                            <tr>
+                                <td>#EP-108</td>
+                                <td>Load Balancer Core Extension Package (Per Instance)</td>
+                                <td class="align-center"><span class="badge badge-instock">In Stock</span></td>
+                                <td class="align-right">$150.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="intake-form">
+                <h2>📩 Support Desk & Procurement Intake</h2>
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Demo submitted! Review inputs in browser DevTools Console.');">
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name / Point of Contact</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="e.g., Eshan " required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailAddress">Work Email Address</label>
+                        <input type="email" id="emailAddress" name="emailAddress" placeholder="e.g., eshan@enterprise.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interest">Primary Product Interest</label>
+                        <select id="interest" name="interest" required>
+                            <option value="" disabled selected>Select an option...</option>
+                            <option value="cloud-storage">Cloud Scale Storage Node (#EP-901)</option>
+                            <option value="vpn-appliance">VPN Gateway Appliance (#EP-744)</option>
+                            <option value="api-router">Microservice API Router (#EP-310)</option>
+                            <option value="other">General Consultation Request</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Contact Channel</label>
+                        <div class="choice-list">
+                            <label class="choice-item">
+                                <input type="radio" name="contactMethod" value="email" checked> Email Notification
+                            </label>
+                            <label class="choice-item">
+                                <input type="radio" name="contactMethod" value="phone"> Phone Call
+                            </label>
+                            <label class="choice-item">
+                                <input type="radio" name="contactMethod" value="video"> Secure Video Sync
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Compliance Agreements</label>
+                        <div class="choice-list">
+                            <label class="choice-item">
+                                <input type="checkbox" name="terms" required> I agree to the <span style="color: var(--primary); text-decoration: underline; margin-left: 3px;">Terms of Service</span>.
+                            </label>
+                            <label class="choice-item">
+                                <input type="checkbox" name="newsletter" checked> Subscribe to SLA patching alerts.
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectDetails">Project Specifications & Notes</label>
+                        <textarea id="projectDetails" name="projectDetails" placeholder="Please describe any deployment configurations, operating system restrictions, or timeline requirements..."></textarea>
+                    </div>
+
+                    <button type="submit">🚀 Dispatch Secure Request</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Enterprise Solutions Hub. Formatted using responsive, semantic layout rules.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
