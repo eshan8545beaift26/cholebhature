@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Specificity & Architecture Blog</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        header {
+            background-color: #0f172a;
+            border-bottom: 4px solid #38bdf8;
+        }
+
+        .badge {
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        #unique-callout {
+            color: #15803d;
+            background-color: #dcfce7;
+            border-left: 4px solid #15803d;
+            padding: 12px;
+            font-weight: bold;
+        }
+
+        #main-title {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+            letter-spacing: -0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="top">
+        <h1 id="main-title">Mastering CSS Architecture 🎨</h1>
+        <p style="color: #cbd5e1; margin-bottom: 15px;">
+            Exploring External, Internal, and Inline Styles with Specificity Control
+        </p>
+        <nav>
+            <a href="#article-section" class="nav-link">Read Article</a>
+            <a href="#specificity-lab" class="nav-link">Specificity Lab</a>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity" target="_blank" rel="noopener" class="nav-link">MDN Docs ↗</a>
+        </nav>
+    </header>
+
+    <main>
+        <article id="article-section" class="blog-card">
+            <span class="badge">Web Design</span>
+            <h2>How Browsers Decide Which Style Wins</h2>
+            
+            <p>
+                When building modern web applications, stylesheets can quickly grow to thousands of lines. 
+                Understanding the <strong>Cascade</strong> and <strong>Specificity</strong> ensures you never have to guess why a style isn't applying.
+            </p>
+
+            <img class="featured-img" 
+                 src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=850&q=80" 
+                 alt="CSS code on a developer monitor">
+
+            <h3>3 Types of CSS Integration</h3>
+            <ol>
+                <li><strong>External CSS (<code>styles.css</code>):</strong> Best for multi-page consistency and browser caching.</li>
+                <li><strong>Internal CSS (<code>&lt;style&gt;</code>):</strong> Useful for page-specific overrides and single-file demos.</li>
+                <li><strong>Inline CSS (<code>style="..."</code>):</strong> Highest priority; used sparingly for dynamic JavaScript styling or quick testing.</li>
+            </ol>
+
+            <h3>Core CSS Selector Types</h3>
+            <ul>
+                <li><strong>Element Selectors (<code>p</code>, <code>h1</code>):</strong> Style every instance of an HTML tag globally.</li>
+                <li><strong>Class Selectors (<code>.blog-card</code>):</strong> Reusable styles that can be applied to multiple elements.</li>
+                <li><strong>ID Selectors (<code>#main-title</code>):</strong> High-specificity styles reserved for a single, unique element on the page.</li>
+            </ul>
+        </article>
+
+        <section id="specificity-lab" class="blog-card">
+            <h2>🔬 Live CSS Precedence & Specificity Lab</h2>
+            <p>All four paragraphs below are <code>&lt;p&gt;</code> tags, but look at how their colors change as we stack higher-priority selectors onto them:</p>
+
+            <p>
+                <strong>Level 1 (Element Selector Only - <code>p</code>):</strong> 
+                I am styled purely by the <code>p</code> tag rule in <code>styles.css</code>. My text color is Slate Gray (<code>#475569</code>).
+            </p>
+
+            <p class="highlight-text">
+                <strong>Level 2 (Class Selector Wins - <code>.highlight-text</code>):</strong> 
+                I am a <code>&lt;p&gt;</code> tag, but I also have <code>class="highlight-text"</code>. Because a Class (weight: 10) beats an Element (weight: 1), my text turns <strong>Blue</strong>!
+            </p>
+
+            <p class="highlight-text" id="unique-callout">
+                <strong>Level 3 (ID Selector Wins - <code>#unique-callout</code>):</strong> 
+                I have the <code>p</code> tag, the <code>.highlight-text</code> class, AND <code>id="unique-callout"</code>. Because an ID (weight: 100) beats both Class and Element, my text turns <strong>Forest Green</strong>!
+            </p>
+
+            <p class="highlight-text" id="unique-callout" style="color: #b91c1c; background-color: #fef2f2; border-left-color: #b91c1c;">
+                <strong>Level 4 (Inline CSS Wins - <code>style="..."</code>):</strong> 
+                I have the exact same <code>p</code> tag, <code>.highlight-text</code> class, and <code>#unique-callout</code> ID as Level 3—plus an <strong>inline <code>style</code> attribute</strong>. Inline styles (weight: 1,000) override external and internal stylesheets, turning me <strong>Crimson Red</strong>!
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CSS Architecture Demo. Back to <a href="#top" class="nav-link" style="color: #0284c7;">Top of Page ↑</a></p>
+    </footer>
+
+</body>
+</html>
